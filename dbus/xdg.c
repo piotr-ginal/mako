@@ -449,6 +449,9 @@ static int handle_close_notification(sd_bus_message *msg, void *data,
 	// TODO: check client
 	struct mako_notification *notif = get_notification(state, id);
 	if (notif) {
+		if (notif->app_name && strcmp(notif->app_name, "Firefox") == 0) {
+			return sd_bus_reply_method_return(msg, "");
+		}
 		struct mako_surface *surface = notif->surface;
 		close_notification(notif, MAKO_NOTIFICATION_CLOSE_REQUEST);
 		set_dirty(surface);
